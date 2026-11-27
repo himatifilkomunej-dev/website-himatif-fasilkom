@@ -14,13 +14,12 @@
             class="header-decoration-right opacity-0 translate-x-8 transition-all duration-1000 ease-out" data-animate-right>
 
         <h1 class="pemilu-title opacity-0 translate-y-8 transition-all duration-1000 ease-out" data-animate>PEMILU HIMATIF
-            2026</h1>
+            {{ $tahun ?? '2026' }}</h1>
         <p class="pemilu-subtitle opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-200" data-animate>
             Dengan Tema</p>
         <div class="theme-card opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-400" data-animate>
             <p style="font-size: 1.5rem; line-height: 1.6; font-weight: 600;">
-                Mewujudkan Kepemimpinan Berintegritas, Visioner, dan
-                Kolaboratif untuk Teknologi Informasi
+                {{ $tema }}
             </p>
         </div>
     </div>
@@ -103,8 +102,10 @@
 
                             <div class="photo-name-card">
                                 <div class="photo-section">
-                                    <img src="{{ asset('storage/' . $candidate->photo) }}"
-                                        alt="Candidate {{ $candidate->id }}" class="candidate-photo">
+                                    <div class="candidate-photo-frame">
+                                        <img src="{{ asset('storage/' . $candidate->photo) }}"
+                                            alt="Candidate {{ $candidate->id }}" class="candidate-photo">
+                                    </div>
                                 </div>
 
                                 <div class="candidate-name">
@@ -368,6 +369,9 @@
             .photo-section {
                 background: #910E19;
                 padding: 40px 40px 30px 40px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
             }
 
             .name-social-section {
@@ -377,11 +381,22 @@
                 border-radius: 0 0 25px 25px;
             }
 
-            .candidate-photo {
+            .candidate-photo-frame {
                 width: 220px;
                 height: 220px;
-                object-fit: cover;
                 border-radius: 50%;
+                overflow: hidden;
+                margin: 0 auto;
+                flex-shrink: 0;
+            }
+
+            .candidate-photo {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+                object-position: center top;
+                transform: scale(1.04);
             }
 
             .candidate-name {
@@ -654,7 +669,7 @@
                     margin-bottom: 20px;
                 }
 
-                .candidate-photo {
+                .candidate-photo-frame {
                     width: 180px;
                     height: 180px;
                     /* Sesuaikan ukuran foto untuk mobile */

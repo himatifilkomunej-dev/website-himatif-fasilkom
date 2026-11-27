@@ -15,7 +15,7 @@
         <h1 class="pemilu-title opacity-0 translate-y-8 transition-all duration-1000 ease-out" data-animate>PEMILIHAN
             KANDIDAT</h1>
         <p class="pemilu-subtitle opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-200" data-animate>Ketua
-            Umum HIMATIF 2026</p>
+            Umum HIMATIF {{ $tahun ?? '2026' }}</p>
     </div>
 
 
@@ -43,7 +43,7 @@
                 <div class="input-group">
                     <label for="nim" class="input-label">NIM</label>
                     <input type="text" id="nim" name="nim" class="form-input" placeholder="Masukkan NIM Anda"
-                        required>
+                        value="{{ old('nim') }}" required>
                 </div>
 
                 <div class="input-group">
@@ -64,8 +64,10 @@
                             <div class="paslon-badge-vote">Paslon {{ $candidate->id }}</div>
                             <div class="photo-vote-card">
                                 <div class="photo-vote-section">
-                                    <img src="{{ asset('storage/' . $candidate->photo) }}" alt="{{ $candidate->nama }}"
-                                        class="candidate-photo-vote">
+                                    <div class="candidate-photo-vote-frame">
+                                        <img src="{{ asset('storage/' . $candidate->photo) }}" alt="{{ $candidate->nama }}"
+                                            class="candidate-photo-vote">
+                                    </div>
                                 </div>
                                 <div class="candidate-name-vote">
                                     {{ $candidate->nama }}
@@ -326,13 +328,27 @@
         .photo-vote-section {
             background: #910E19;
             padding: 40px 40px 30px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .candidate-photo-vote-frame {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            flex-shrink: 0;
         }
 
         .candidate-photo-vote {
-            width: 220px;
-            height: 220px;
+            width: 100%;
+            height: 100%;
+            display: block;
             object-fit: cover;
-            border-radius: 50%;
+            object-position: center top;
+            transform: scale(1.04);
         }
 
         .candidate-name-vote {
@@ -437,7 +453,7 @@
                 flex-wrap: wrap;
             }
 
-            .candidate-photo-vote {
+            .candidate-photo-vote-frame {
                 width: 180px;
                 height: 180px;
             }
@@ -542,6 +558,15 @@
                     element.classList.add('opacity-100', 'translate-x-0');
                 });
             }, 500);
+            const voteForm = document.querySelector('.vote-form-container');
+            if (voteForm) {
+                voteForm.addEventListener('submit', function(e) {
+                    const selected = voteForm.querySelector('input[name="candidate_id"]:checked');
+                    if (selected && !confirm('Apakah Anda yakin dengan pilihan ini? Suara yang sudah dikirim tidak dapat diubah.')) {
+                        e.preventDefault();
+                    }
+                });
+            }
         });
     </script>
 @endsection

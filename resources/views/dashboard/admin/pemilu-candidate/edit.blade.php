@@ -1,18 +1,18 @@
 @extends('dashboard._layouts.app')
 
-@section('title', 'Tambah Data Posts') {{-- title --}}
-@section('header', 'Posts') {{-- header --}}
+@section('title', 'Edit Data Kandidat') {{-- title --}}
+@section('header', 'Pemilu Kandidat') {{-- header --}}
 
 @section('breadcrumb') {{-- breadcrumb --}}
-    <div class="breadcrumb-item active"><a href="{{ route('dashboard.admin.posts.index') }}">Posts</a></div>
-    <div class="breadcrumb-item">Tambah Data</div>
+    <div class="breadcrumb-item active"><a href="{{ route('dashboard.admin.pemilu-candidate.index') }}">Pemilu Kandidat</a></div>
+    <div class="breadcrumb-item">Edit Data</div>
 @endsection {{-- end of breadcrumb --}}
 
 @section('content') {{-- content --}}
 
     <div class="row gutters-xs align-items-center justify-content-end my-4">
         <div class="col-lg">
-            <h4>Tambah Data Post</h4>
+            <h4>Edit Data Kandidat</h4>
         </div>
         <div class="col col-md-auto">
             <a href="{{ route('dashboard.admin.pemilu-candidate.index') }}" class="btn btn-outline-secondary">
@@ -20,8 +20,6 @@
             </a>
         </div>
     </div>
-    {{ route('dashboard.admin.pemilu-candidate.update', $candidate->id) }}
-    {{ route('dashboard.admin.posts.update', 1) }}
     {{-- row : form --}}
     <form action="{{ route('dashboard.admin.pemilu-candidate.update', $candidate->id) }}" enctype="multipart/form-data"
         method="POST">
@@ -37,7 +35,7 @@
                             <img id="img-post" src="" alt="">
                         </div>
                         @component('dashboard._components._form-group.input-img')
-                            @slot('inputLabel', 'Banner Post')
+                            @slot('inputLabel', 'Foto Kandidat')
                             @slot('inputPreviewIdentity', 'img-post')
                             @slot('inputName', 'photo')
                             @slot('inputId', 'input-photo')

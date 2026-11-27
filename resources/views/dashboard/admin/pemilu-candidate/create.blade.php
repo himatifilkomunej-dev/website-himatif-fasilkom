@@ -1,10 +1,10 @@
 @extends('dashboard._layouts.app')
 
-@section('title', 'Tambah Data Posts') {{-- title --}}
-@section('header', 'Posts') {{-- header --}}
+@section('title', 'Tambah Data Kandidat') {{-- title --}}
+@section('header', 'Pemilu Kandidat') {{-- header --}}
 
 @section('breadcrumb') {{-- breadcrumb --}}
-    <div class="breadcrumb-item active"><a href="{{ route('dashboard.admin.posts.index') }}">Posts</a></div>
+    <div class="breadcrumb-item active"><a href="{{ route('dashboard.admin.pemilu-candidate.index') }}">Pemilu Kandidat</a></div>
     <div class="breadcrumb-item">Tambah Data</div>
 @endsection {{-- end of breadcrumb --}}
 
@@ -12,10 +12,10 @@
 
     <div class="row gutters-xs align-items-center justify-content-end my-4">
         <div class="col-lg">
-            <h4>Tambah Data Post</h4>
+            <h4>Tambah Data Kandidat</h4>
         </div>
         <div class="col col-md-auto">
-            <a href="{{ route('dashboard.admin.posts.index') }}" class="btn btn-outline-secondary">
+            <a href="{{ route('dashboard.admin.pemilu-candidate.index') }}" class="btn btn-outline-secondary">
                 <i class="fas fa-arrow-left mr-1"></i> Semua Data
             </a>
         </div>
@@ -34,7 +34,7 @@
                             <img id="img-post" src="" alt="">
                         </div>
                         @component('dashboard._components._form-group.input-img')
-                            @slot('inputLabel', 'Banner Post')
+                            @slot('inputLabel', 'Foto Kandidat')
                             @slot('inputPreviewIdentity', 'img-post')
                             @slot('inputName', 'photo')
                             @slot('inputId', 'input-photo')
