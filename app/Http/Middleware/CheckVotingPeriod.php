@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\PemiluSettingService;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,10 +16,11 @@ class CheckVotingPeriod
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $settings = app(PemiluSettingService::class)->getSettings();
         $currentDate = now();
-        $campaignStart = config('election.campaign');
-        $votingStart = config('election.start');
-        $votingEnd = config('election.end');
+        $campaignStart = $settings['campaign'];
+        $votingStart = $settings['start'];
+        $votingEnd = $settings['end'];
         if ($currentDate < $votingStart) {
             if ($currentDate > $campaignStart) {
                 if (strcmp($request->path(), 'pemilu') === 0) {

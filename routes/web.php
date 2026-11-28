@@ -95,6 +95,10 @@ Route::group(['middleware' => ['auth', 'role:admin'], 'prefix' => 'dashboard/adm
     Route::get('pemilu-vote/email-preview', 'PemiluVoteController@previewEmail')->name('pemilu-vote.email.preview');
     Route::delete('pemilu-vote/destroys', 'PemiluVoteController@destroys')->name('pemilu-vote.destroys');
     Route::resource('pemilu-vote', 'PemiluVoteController')->except(['destroy']);
+
+    //pemilu pengaturan
+    Route::get('pemilu-settings', 'PemiluSettingController@index')->name('pemilu-settings.index');
+    Route::put('pemilu-settings', 'PemiluSettingController@update')->name('pemilu-settings.update');
     
     // iThings Categories
     Route::get('ithings-categories/datatable', 'IthingsCategoryController@datatable')->name('ithings-categories.datatable');

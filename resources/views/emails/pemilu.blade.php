@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Token Voting Pemilu HIMATIF 2026</title>
+<title>Token Voting Pemilu HIMATIF {{ $tahun ?? '2026' }}</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* Base styles */
@@ -92,7 +92,7 @@
 
 <!-- Preheader (teks pratinjau di inbox) -->
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
-  Token pribadimu sudah siap. Pemilihan Ketua Umum HIMATIF 2026 dilaksanakan 30 November, pukul 08.00–15.00 WIB.
+  Token pribadimu sudah siap. Pemilihan Ketua Umum HIMATIF {{ $tahun ?? '2026' }} dilaksanakan 30 November, pukul 08.00–15.00 WIB.
 </div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#00304B" style="background-color:#00304B;">
@@ -117,7 +117,7 @@
     <!-- Label pil + judul -->
     <tr>
       <td align="center" class="pill-cell" style="padding:26px 32px 0 32px;">
-        <div style="display:inline-block;background-color:#9A0E1A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:1px;padding:11px 30px;border-radius:999px;text-transform:uppercase;">Pemilu HIMATIF 2026</div>
+        <div style="display:inline-block;background-color:#9A0E1A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:1px;padding:11px 30px;border-radius:999px;text-transform:uppercase;">Pemilu HIMATIF {{ $tahun ?? '2026' }}</div>
         <h1 class="main-title" style="margin:18px 0 0 0;font-size:28px;line-height:1.25;color:#111111;font-weight:900;">Suaramu Menentukan Arah HIMATIF</h1>
       </td>
     </tr>
@@ -126,7 +126,7 @@
     <tr>
       <td class="greeting-cell" style="padding:16px 44px 6px 44px;font-size:15px;line-height:1.7;color:#2B3A47;text-align:center;">
         <strong style="color:#00304B;">Halo, Mahasiswa TI!</strong><br>
-        <strong style="color:#00304B;">Pemilihan Ketua Umum HIMATIF 2026</strong> segera dimulai.
+        <strong style="color:#00304B;">Pemilihan Ketua Umum HIMATIF {{ $tahun ?? '2026' }}</strong> segera dimulai.
         Berikut token yang kamu perlukan untuk masuk ke bilik suara.
       </td>
     </tr>

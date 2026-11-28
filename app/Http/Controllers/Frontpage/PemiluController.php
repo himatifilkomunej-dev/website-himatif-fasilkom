@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Frontpage;
 use App\Http\Controllers\Controller;
 use App\Models\PemiluCandidate;
 use App\Models\PemiluVote;
+use App\Services\PemiluSettingService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 use App\Repositories\PemiluVoteRepository;
 use App\Repositories\PemiluCandidateRepository;
@@ -13,29 +15,39 @@ use App\Repositories\PemiluCandidateRepository;
 class PemiluController extends Controller
 {
     protected $pemiluVoteRepository; 
-    protected $pemiluCandidateRepository; 
+    protected $pemiluCandidateRepository;
+    protected PemiluSettingService $pemiluSettingService;
 
     public function __construct()
     {
         $this->pemiluVoteRepository = new PemiluVoteRepository;
         $this->pemiluCandidateRepository = new PemiluCandidateRepository;
+        $this->pemiluSettingService = app(PemiluSettingService::class);
     }
 
     public function showPemilu()
     {
-        $candidates =  $this->pemiluCandidateRepository->get();
-        return view('frontpage.modules.pemilu-index',  compact('candidates'));
+        $candidates = $this->pemiluCandidateRepository->get();
+        $settings = $this->pemiluSettingService->getSettings();
+        $tahun = $settings['tahun'];
+        $tema = $settings['tema'];
+
+        return view('frontpage.modules.pemilu-index', compact('candidates', 'tahun', 'tema'));
     }
 
     public function votePemilu()
     {
-        $candidates =  $this->pemiluCandidateRepository->get();
-        return view('frontpage.modules.pemilu-vote',  compact('candidates'));
+        $candidates = $this->pemiluCandidateRepository->get();
+        $tahun = $this->pemiluSettingService->getSettings()['tahun'];
+
+        return view('frontpage.modules.pemilu-vote', compact('candidates', 'tahun'));
     }
 
     public function infoPemilu()
     {
-        return view('frontpage.modules.pemilu-info', );
+        $tahun = $this->pemiluSettingService->getSettings()['tahun'];
+
+        return view('frontpage.modules.pemilu-info', compact('tahun'));
     }
 
     public function vote(Request $request)
@@ -69,34 +81,36 @@ class PemiluController extends Controller
         return redirect()->back()->with([
             'type' => 'error',
             'message' => 'Kandidat yang Anda pilih tidak ditemukan, silahkan hubungi panitia bila ada kesalahan.'
-        ]);
+        ])->withInput();
     }
 
-    $voter = PemiluVote::where('nim', $request->nim)->first();
-    if (!$voter) {
-        return redirect()->back()->with([
-            'type' => 'error',
-            'message' => 'NIM anda belum terdaftar, silahkan hubungi panitia bila ada kesalahan.'
-        ]);
-    }
+    $errorMessage = DB::transaction(function () use ($request) {
+        $voter = PemiluVote::where('nim', $request->nim)->lockForUpdate()->first();
+        if (!$voter) {
+            return 'NIM anda belum terdaftar, silahkan hubungi panitia bila ada kesalahan.';
+        }
 
-    if ($voter->vote_status !== 0) {
-        return redirect()->back()->with([
-            'type' => 'error',
-            'message' => 'Suara sudah pernah dipakai, silahkan hubungi panitia bila ada kesalahan.'
-        ]);
-    }
-    
-    if ($voter->token !== $request->token) {
-        return redirect()->back()->with([
-            'type' => 'error',
-            'message' => 'Token tidak valid, silahkan hubungi panitia bila ada kesalahan.'
-        ]);
-    }
+        if ($voter->vote_status !== 0) {
+            return 'Suara sudah pernah dipakai, silahkan hubungi panitia bila ada kesalahan.';
+        }
 
-    $voter->update([
-        'vote_status' => $request->candidate_id,
-    ]);
+        if ($voter->token !== $request->token) {
+            return 'Token tidak valid, silahkan hubungi panitia bila ada kesalahan.';
+        }
+
+        $voter->update([
+            'vote_status' => $request->candidate_id,
+        ]);
+
+        return null;
+    });
+
+    if ($errorMessage !== null) {
+        return redirect()->back()->with([
+            'type' => 'error',
+            'message' => $errorMessage,
+        ])->withInput();
+    }
 
     return redirect()->route('frontpage.pemilu.info', ['status' => 'success']);
 }

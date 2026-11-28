@@ -68,16 +68,25 @@ class PemiluCandidateController extends Controller
 
     public function update(Request $request, $id)
     {
+        \Validator::make($request->all(), [
+            'id' => 'required|integer',
+            'nama' => 'required|string|max:255',
+            'nim' => 'required|string|max:50',
+            'photo' => 'nullable|image|mimes:jpeg,jpg,png|max:2048',
+            'visi' => 'required|string',
+            'misi' => 'required|array|min:1',
+        ])->validate();
+
         try {
             $this->pemiluCandidateRepository->update($id, $request->all());
             return redirect()->route('dashboard.admin.pemilu-candidate.index')->with([
                 'type' => 'success',
-                'message' => 'Ubah Data Post Berhasil'
+                'message' => 'Ubah Data Kandidat Berhasil'
             ]);
         } catch (\Exception $e) {
             return redirect()->route('dashboard.admin.pemilu-candidate.edit', $id)->with([
                 'type' => 'danger',
-                'message' => 'Ubah Data Post Gagal, Terjadi kesalahan pada sistem.'
+                'message' => 'Ubah Data Kandidat Gagal, Terjadi kesalahan pada sistem.'
             ]);
         }
     }
