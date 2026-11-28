@@ -97,6 +97,9 @@
                         <li class="{{ Request::is('dashboard/admin/pemilu-candidate*') ? 'active' : '' }}">
                             <a class="nav-link" href="{{ url('/dashboard/admin/pemilu-candidate') }}">Kandidate</a>
                         </li>
+                        <li class="{{ Request::is('dashboard/admin/pemilu-settings*') ? 'active' : '' }}">
+                            <a class="nav-link" href="{{ route('dashboard.admin.pemilu-settings.index') }}">Pengaturan</a>
+                        </li>
                     </ul>
                 </li>
 

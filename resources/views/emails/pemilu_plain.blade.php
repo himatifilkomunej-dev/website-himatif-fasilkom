@@ -1,5 +1,5 @@
 Halo, Mahasiswa TI!
-Pemilihan Ketua Umum HIMATIF 2026 segera dimulai.
+Pemilihan Ketua Umum HIMATIF {{ $tahun ?? '2026' }} segera dimulai.
 Berikut token yang kamu perlukan untuk masuk ke bilik suara.
 
 TOKEN VOTING: {{ $details['token'] }}
